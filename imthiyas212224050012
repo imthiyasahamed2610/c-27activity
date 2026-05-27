@@ -1,0 +1,194 @@
+1. Write a program to read a string and count the number of vowels using a separate function.
+
+#include <stdio.h>
+
+int countVowels(char str[]) {
+    int i = 0, count = 0;
+
+    while (str[i] != '\0') {
+        char ch = str[i];
+
+        if (ch=='a' || ch=='e' || ch=='i' || ch=='o' || ch=='u' ||
+            ch=='A' || ch=='E' || ch=='I' || ch=='O' || ch=='U') {
+            count++;
+        }
+
+        i++;
+    }
+
+    return count;
+}
+
+int main() {
+    char str[100];
+
+    gets(str);
+
+    printf("%d", countVowels(str));
+
+    return 0;
+}
+
+Input:
+
+Saveetha Engineering College
+
+Output:
+
+10
+
+
+2. Write a function to reverse a string without using library functions like strrev().
+
+#include <stdio.h>
+
+void reverse(char str[]) {
+    int i = 0, j = 0;
+    char temp;
+
+    while (str[j] != '\0') {
+        j++;
+    }
+    j--;
+
+    while (i < j) {
+        temp = str[i];
+        str[i] = str[j];
+        str[j] = temp;
+        i++;
+        j--;
+    }
+}
+
+int main() {
+    char str[100];
+
+    gets(str);
+
+    reverse(str);
+
+    printf("%s", str);
+
+    return 0;
+} 
+
+Input:
+
+Saveetha
+
+Output:
+
+ahteevaS
+
+3. Write a program to check whether a given string is palindrome or not using functions.
+
+#include <stdio.h>
+
+int length(char str[]) {
+    int i = 0;
+    while (str[i] != '\0') {
+        i++;
+    }
+    return i;
+}
+
+int isPalindrome(char str[]) {
+    int i = 0, j = length(str) - 1;
+
+    while (i < j) {
+        if (str[i] != str[j]) {
+            return 0;
+        }
+        i++;
+        j--;
+    }
+    return 1;
+}
+
+int main() {
+    char str[100];
+
+    gets(str);
+
+    if (isPalindrome(str)) {
+        printf("Palindrome");
+    } else {
+        printf("Not Palindrome");
+    }
+
+    return 0;
+}
+
+Input:
+
+madam
+
+Output:
+
+Palindrome
+
+4. Write a function to calculate the length of a string manually.
+
+#include <stdio.h>
+
+int stringLength(char str[]) {
+    int i = 0;
+    while (str[i] != '\0') {
+        i++;
+    }
+    return i;
+}
+
+int main() {
+    char str[100];
+
+    gets(str);
+
+    printf("%d", stringLength(str));
+
+    return 0;
+}
+
+Input:
+
+Saveetha Engineering College
+
+Output:
+
+29
+
+5. Write a function to count the number of words in a sentence.
+
+#include <stdio.h>
+
+int countWords(char str[]) {
+    int i = 0, count = 0;
+
+    while (str[i] != '\0') {
+        if (str[i] != ' ' && (i == 0 || str[i - 1] == ' ')) {
+            count++;
+        }
+        i++;
+    }
+
+    return count;
+}
+
+int main() {
+    char str[200];
+
+    gets(str);
+
+    printf("%d", countWords(str));
+
+    return 0;
+}
+
+Input:
+
+Saveetha Engineering College Chennai
+
+Output:
+
+4
+
